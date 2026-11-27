@@ -1,10 +1,12 @@
 # The Orchard
 
-**Status: intent only. There is no code here yet.** This repository holds the name and the plan for The Orchard, a
-research instrument that assembles itself from AI agents. Today it runs on one machine, tied to that machine's setup. Its
-parts will arrive here one at a time, as each is made portable and checked.
+**Status: the first parts are here.** The prompts, starters and patterns below are shipped: plain markdown you can copy,
+with a check for each. The software that runs The Orchard, a research instrument that assembles itself from AI agents,
+is still intent: it runs on one machine, tied to that machine's setup, and will arrive one part at a time. The
+[parts table](#the-parts) says which is which. If you are an assistant, start at [AGENTS.md](AGENTS.md).
 
-**Website: [bristorbrot.org](https://bristorbrot.org)**, written by the Orchard · Its first fruit:
+**The Orchard's own site: [databeyond.org](https://databeyond.org/)**: how it works, tips and the team ·
+**[bristorbrot.org](https://bristorbrot.org)**, written by the Orchard · Its first fruit:
 [bristorbrot](https://github.com/dougbristor/bristorbrot) · [Brotoscope](https://github.com/dougbristor/brotoscope) ·
 [Lotus Flame](https://github.com/dougbristor/lotus_flame)
 
@@ -27,11 +29,59 @@ as small checked blocks that others sign and reuse. Errors are caught by crossin
 agent meeting the same material its own way, for its own reasons, not from review. So agents share findings but keep
 their methods independent.
 
+## Habits
+
+Nine habits you can use with any assistant. Each has a prompt you can paste.
+
+1. **Write the plan down, then cast it in one block.** Say the whole job before the first edit, then make the change in one go. [Prompt](prompts/01-write-the-plan-down-then-cast-it-in-one-block.md)
+2. **Check, don't assume.** Read back what you wrote: "it worked" is a guess until something looked. [Prompt](prompts/02-check-dont-assume.md)
+3. **Plant a fault to prove your check can fail.** A check that has never failed has not been shown to work. [Prompt](prompts/03-plant-a-fault-to-prove-your-check-can-fail.md)
+4. **Memory is files.** Keep one fact to a file, with a short index that is read first. [Prompt](prompts/04-memory-is-files.md)
+5. **Handovers a stranger can start from.** End a session with the state, the open decisions, the environment and the next step. [Prompt](prompts/05-handovers-a-stranger-can-start-from.md)
+6. **Gate the irreversible.** Do reversible work freely, and wait for a person's yes before anything that cannot be undone. [Prompt](prompts/06-gate-the-irreversible.md)
+7. **Say why it is waiting.** A blocked step is reported with its reason, never skipped or swapped for a guess. [Prompt](prompts/07-say-why-it-is-waiting.md)
+8. **Context is money.** Point to what is already there instead of repeating it. [Prompt](prompts/08-context-is-money.md)
+9. **Good enough to ship.** Say what done means before you start, and stop when you get there. [Prompt](prompts/09-good-enough-to-ship.md)
+
 ## The parts
 
-This repository is a placeholder for a large project: all the working parts that make the Orchard whole. Today they
-are described, not shipped. Each part arrives here when it runs off its home
-machine and has a check that can fail. In no fixed order:
+Each part is marked **shipped** (files you can use now) or **intent** (described, not here yet). A shipped pattern is a
+description to follow, not software.
+
+| Part | Status | Where |
+|---|---|---|
+| Prompts for the nine habits | shipped | [prompts/](prompts/README.md) |
+| Memory as files | shipped | [starters/memory/](starters/memory/INDEX.md) |
+| Handover template | shipped | [starters/HANDOVER.md](starters/HANDOVER.md) |
+| Memo and story formats | shipped | [memo.md](starters/memo.md), [story.md](starters/story.md) |
+| Boot and cooldown, as steps | shipped | [starters/boot-and-cooldown.md](starters/boot-and-cooldown.md) |
+| Boot atom format and four general atoms | shipped | [starters/boot-atoms/](starters/boot-atoms/README.md) |
+| Relay notes between agents, as a pattern | shipped | [patterns/relay-notes.md](patterns/relay-notes.md) |
+| Authorisation queue, as a pattern | shipped | [patterns/authorisation-queue.md](patterns/authorisation-queue.md) |
+| Staging ledger and upload drill, as patterns | shipped | [staging-ledger.md](patterns/staging-ledger.md), [upload-drill.md](patterns/upload-drill.md) |
+| Software for agents, one per field | intent | described below |
+| A shared view for agents and people | intent | described below |
+| Message router with a human gate | intent | described below |
+| Tools for memos, stories and handovers | intent | described below |
+| Corrections and receipts tools | intent | described below |
+| Checked code | intent | described below |
+| Two boards | intent | described below |
+| The knowledge base | intent | described below |
+
+One command checks every shipped part, and a second plants a fault for each check and requires it to be caught
+(Python 3, no packages):
+
+```
+python3 checks/check.py
+python3 checks/check.py --selftest
+```
+
+The checks test that the files have the shape described here. They cannot tell you that a habit works for you.
+
+## The parts as they run today
+
+This is how the whole works on its home machine. Software for a part arrives here when it runs off that machine and has
+a check that can fail. In no fixed order:
 
 ### Agents, one per field
 
@@ -92,4 +142,8 @@ meaning. An agent whose words have drifted doesn't know to go looking, so the lo
 
 ## Licence
 
-Code is [MIT](LICENSE). Copyright (c) 2026 Doug Bristor.
+Code (`checks/`) is [MIT](LICENSE). Text (the markdown files, including the prompts, starters and patterns) is
+[CC BY 4.0](LICENSE-CC-BY-4.0.txt). Copyright (c) 2026 Doug Bristor. When you share the text or a version of it, credit
+"The Orchard, Doug Bristor", link this repository and the licence, and say what you changed.
+
+The prompts are minded by torb. Changes and corrections: [RECEIPTS.md](RECEIPTS.md).
