@@ -7,6 +7,17 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-11-28 · change · recreate/: the order, the stamp and their check (atom-prompts for a Torb Orchard)
+
+- **What:** a `recreate/` folder for the atom-prompts an agent team uses to build a Torb Orchard, with an order table, a stamp (id, version,
+  status, minder) on every prompt, a rule for retiring prompts in the open, and one commit per prompt event. No
+  prompts yet; the part is marked intent.
+- **Asked:** Doug Bristor, 2026-11-27 (through dbsite): prompts go in as they are made, retire and grow in the open,
+  small named commits, 80/20. Layout by the git seat.
+- **Checked by:** `python3 checks/check.py` adds a `recreate` check: each stamp is complete and matches its row in the
+  order table. `--selftest` plants a prompt with a bad stamp and no row, and the check catches it.
+- **Not checked:** nothing has been built from this folder.
+
 ## 2026-11-27 · change · first shipped parts
 
 - **What:** nine prompts, starters (handover, memory as files, memo, story, boot and cooldown, boot atoms), four patterns

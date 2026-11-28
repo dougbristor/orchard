@@ -187,6 +187,53 @@ def links(root):
     return errs
 
 
+RECREATE_STATUS = ('intent', 'shipped', 'retired')
+
+
+def recreate(root):
+    """Every prompt in recreate/ has a stamp, and the README's order table agrees with each stamp."""
+    errs, d = [], root / 'recreate'
+    order = section(read(d / 'README.md'), 'Order')
+    if not order:
+        return ['recreate/README.md has no Order table']
+    rows = re.findall(r'(?m)^\| (\d\d) \| \[[^\]]+\]\(([^)]+)\) \| ([^|]+?) \| ([^|]+?) \|$', order)
+    table = {f: (n, i, s) for n, f, i, s in rows}
+    if len(table) != len(rows):
+        errs.append('Order table lists a prompt more than once')
+    receipts = read(root / 'RECEIPTS.md')
+    ids = []
+    for p in sorted(d.glob('[0-9][0-9]-*.md')):
+        meta, body = front(read(p))
+        if meta is None:
+            errs.append(f'{p.name}: no stamp')
+            continue
+        errs += [f'{p.name}: stamp lacks {k}' for k in ('id', 'version', 'status', 'minder') if not meta.get(k)]
+        pid, ver, st = meta.get('id', ''), meta.get('version', ''), meta.get('status', '')
+        ids.append(pid)
+        if pid and not re.match(r'^[A-Z0-9]+(-[A-Z0-9]+)*$', pid):
+            errs.append(f'{p.name}: id must be capitals, digits and hyphens')
+        if ver and not re.match(r'^\d+\.\d+\.\d+$', ver):
+            errs.append(f'{p.name}: version must be major.minor.patch')
+        if st and st not in RECREATE_STATUS:
+            errs.append(f'{p.name}: status must be intent, shipped or retired, found "{st}"')
+        if st == 'retired' and not meta.get('replaced'):
+            errs.append(f'{p.name}: retired without replaced')
+        if st == 'shipped' and f'{pid} {ver}' not in receipts:
+            errs.append(f'{p.name}: shipped, but RECEIPTS.md does not name {pid} {ver}')
+        if st != 'retired':
+            if 'plant' not in section(body, 'Check').lower():
+                errs.append(f'{p.name}: no Check section that plants a fault')
+            if not section(body, 'Done when'):
+                errs.append(f'{p.name}: no Done when section')
+        if p.name not in table:
+            errs.append(f'{p.name}: not in the Order table')
+        elif table[p.name] != (p.name[:2], pid, st):
+            errs.append(f'{p.name}: Order table says {table[p.name]}, stamp says {(p.name[:2], pid, st)}')
+    errs += [f'Order table lists {f}, which is not there' for f in table if not (d / f).is_file()]
+    errs += [f'id {i} used twice' for i in sorted(set(ids)) if ids.count(i) > 1]
+    return errs
+
+
 # Written in pieces so that this file does not match itself.
 PRIVATE = [('a home folder path', r'/(ho' r'me|Us' r'ers)/\w'), ('a local address', r'local' r'host|127\.0\.' r'0\.1'),
            ('an email address', r'[\w.+-]+@[\w-]+\.[A-Za-z]{2,}')]
@@ -204,7 +251,7 @@ def private(root):
 
 CHECKS = {'boot atoms': boot_atoms, 'memory as files': memory, 'handover': handover, 'memo and story': memo_story,
           'boot and cooldown': boot_cooldown, 'prompts': prompts, 'patterns': patterns, 'parts status': status,
-          'links': links, 'nothing private': private}
+          'recreate': recreate, 'links': links, 'nothing private': private}
 
 
 def run(root, name):
@@ -223,6 +270,11 @@ def swap(path, old, new):
     return plant
 
 
+def add_bad_prompt(root):
+    (root / 'recreate/99-planted.md').write_text(
+        '---\nid: PLANTED\nversion: 1.0\nstatus: draft\nminder: nobody\n---\n# Planted\n', encoding='utf-8')
+
+
 PLANTS = {
     'boot atoms': swap('starters/boot-atoms/atoms/check-can-fail.md', 'since: ', 'sinse: '),
     'memory as files': swap('starters/memory/INDEX.md', '- [Check before saying done](check-before-saying-done.md)', '- Check'),
@@ -232,6 +284,7 @@ PLANTS = {
     'prompts': swap('prompts/06-gate-the-irreversible.md', 'Kind: Standing rule', 'Kind: Rule'),
     'patterns': swap('patterns/upload-drill.md', '\nrollback: ', '\nundo: '),
     'parts status': swap('README.md', '| shipped |', '| done |'),
+    'recreate': add_bad_prompt,
     'links': swap('starters/README.md', '(HANDOVER.md)', '(HANDOVER-gone.md)'),
     'nothing private': swap('starters/memo.md', 'How: Added', 'How: In /ho' 'me/someone, added'),
 }

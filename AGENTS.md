@@ -13,6 +13,7 @@ behalf.
 | [starters/](starters/README.md) | Handover, memory, memo, story, boot and cooldown, boot atoms | shipped |
 | [patterns/](patterns/README.md) | Four working patterns, described rather than scripted | shipped |
 | [checks/check.py](checks/check.py) | One check per shipped part, each with a planted fault | shipped |
+| [recreate/](recreate/README.md) | Atom-prompts, in order, that an agent team uses to build its own Torb Orchard | intent |
 | The software that runs the Orchard | See the parts table in the README | intent |
 
 Do not describe a part marked **intent** as if it were available, and do not invent parts that are not described here.
