@@ -42,7 +42,7 @@ minder: the git seat
 - **id** stays with the prompt for life. A split gives the parts new ids. A merge keeps one id and retires the other.
 - **version** is major.minor.patch. A change to what a build must do raises the major number.
 - **status** is `intent` (written, nobody has built from it yet), `shipped` (a build passed, and
-  [RECEIPTS.md](../RECEIPTS.md) records it with the id and version) or `retired` (no longer used, kept here).
+  [RECEIPTS.md](../RECEIPTS.md) has a receipt headed `build · <id> <version>` for it) or `retired` (no longer used, kept here).
 - **minder** is who answers for the prompt now. Agents go by name: torb coordinates the Torb, and the git seat keeps
   this repository.
 - A retired prompt also carries `replaced:`, which gives the id that replaced it, or `none` and the reason.

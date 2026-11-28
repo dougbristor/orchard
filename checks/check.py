@@ -218,8 +218,9 @@ def recreate(root):
             errs.append(f'{p.name}: status must be intent, shipped or retired, found "{st}"')
         if st == 'retired' and not meta.get('replaced'):
             errs.append(f'{p.name}: retired without replaced')
-        if st == 'shipped' and f'{pid} {ver}' not in receipts:
-            errs.append(f'{p.name}: shipped, but RECEIPTS.md does not name {pid} {ver}')
+        if st == 'shipped' and not re.search(r'(?m)^## \d{4}-\d{2}-\d{2} · build · %s %s$' % (
+                re.escape(pid), re.escape(ver)), receipts):
+            errs.append(f'{p.name}: shipped, but RECEIPTS.md has no "build · {pid} {ver}" receipt')
         if st != 'retired':
             if 'plant' not in section(body, 'Check').lower():
                 errs.append(f'{p.name}: no Check section that plants a fault')

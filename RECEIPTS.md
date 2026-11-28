@@ -3,6 +3,8 @@
 Till receipts: newest first, one per change a reader can see and one per correction. Each is short, and enough to
 trace the change back to its commit.
 
+- **build**: a build from a prompt in `recreate/` that passed: the prompt's id and version, who built it, the check's
+  result and where each planted fault failed. This is what lets a prompt be marked shipped.
 - **change**: what changed, who asked for it, the check that proves it (and the planted fault that check catches), and
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
