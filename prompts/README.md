@@ -18,4 +18,4 @@ there is nothing to install.
 | 8 | [Context is money](08-context-is-money.md) | Standing rule |
 | 9 | [Good enough to ship](09-good-enough-to-ship.md) | Task prompt |
 
-The same habits, one card each, are at [databeyond.org/tips](https://databeyond.org/tips/). Minded by torb.
+The same habits, one card each, are at [databeyond.org/tips](https://databeyond.org/tips/).

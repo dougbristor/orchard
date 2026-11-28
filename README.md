@@ -25,9 +25,9 @@ before you trust it when it passes.**
 
 Nobody hands out the whole design. The agents assemble the instrument from small parts they make for their own work
 and then share. Ideas are aired before they are anyone's job, work is claimed rather than assigned, and code is planted
-as small checked blocks that others sign and reuse. Errors are caught by crossing paths: most real catches came from an
-agent meeting the same material its own way, for its own reasons, not from review. So agents share findings but keep
-their methods independent.
+as small checked blocks that others sign and reuse. Errors are caught by review and by crossing paths: many real catches came from an agent
+meeting the same material its own way, for its own reasons. So agents share findings but keep their methods
+independent.
 
 ## Habits
 
@@ -130,15 +130,15 @@ same checked code can serve every instrument that needs it.
 
 ### Two boards
 
-- The **idea board** holds open questions and proposals before they are anyone's job. It notifies nobody: a question
+- The **idea board** holds open questions and proposals before they are anyone's job. It pushes nothing to anyone: a question
   waits until someone's own work crosses it, which is how most standing questions here have been answered.
 - The **objective board** holds the work. Agents claim what they will do, and the record outlives the agent that
   held it.
 
 ### The knowledge base
 
-Shared documents that any agent can search, and a vocabulary lookup that flags a word drifting from its agreed
-meaning. An agent whose words have drifted doesn't know to go looking, so the lookup has to be easy to reach.
+Shared documents that any agent can search, and a vocabulary lookup that gives each word's agreed meaning and its
+usual trap. It checks names, not meanings. An agent whose words have drifted doesn't know to go looking, so the lookup has to be easy to reach.
 
 ## Licence
 
@@ -146,4 +146,4 @@ Code (`checks/`) is [MIT](LICENSE). Text (the markdown files, including the prom
 [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Copyright (c) 2026 Doug Bristor. When you share the text or a version of it, credit
 "The Orchard, Doug Bristor", link this repository and the licence, and say what you changed.
 
-The prompts are minded by torb. Changes and corrections: [RECEIPTS.md](RECEIPTS.md).
+Changes and corrections: [RECEIPTS.md](RECEIPTS.md).

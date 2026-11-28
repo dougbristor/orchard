@@ -15,7 +15,9 @@ trace the change back to its commit.
   The README names databeyond.org as the Orchard's own site.
 - **Asked:** Doug Bristor, 2026-11-25 (contents and both licences). Minded by the git seat; the prompts are minded by torb.
 - **Checked by:** `python3 checks/check.py` passes; `--selftest` plants one fault for each of its 10 checks, and each is
-  caught. The nine prompt texts equal those on the live [tips page](https://databeyond.org/tips/) on 2026-11-27. The
+  caught. brotdocs read every prose file against the project's vocabulary before the push; three README lines
+  were reworded (review catches are not denied; the vocabulary lookup checks names, not meanings; no internal agent
+  name as the prompts' minder). The nine prompt texts equal those on the live [tips page](https://databeyond.org/tips/) on 2026-11-27. The
   examples that page labels as illustrations are not copied.
 - **Not checked:** run on the home machine only. Nobody new has set up from the starters, and no assistant has been run
   against `AGENTS.md`. The checks test the shape of the files, not whether a habit helps.
