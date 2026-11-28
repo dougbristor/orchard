@@ -7,6 +7,17 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-11-28 · change · add HUD-STATUS-LINE 0.1.0 (intent)
+
+- **What:** the first atom-prompt in `recreate/`: it builds an agent's status line (harness, model and effort,
+  context, quota, seat and inbox), with each gauge either current or marked stale, conflict or unknown, and a check
+  with two planted faults. It works with any harness. It comes from the Torb's infrastructure-awareness package
+  (PKG-004), cut down to the status line, with the machine-specific sources and quota pool names removed.
+- **Asked:** Doug Bristor, 2026-11-27 (through dbsite: "a prompt that can create the HUD SL") and 2026-11-28 (the git
+  seat drafts it; torb's view is a second opinion). Minded by the git seat.
+- **Checked by:** `python3 checks/check.py` (`recreate`: stamp complete and matching its row).
+- **Not checked:** nobody has built from it. It stays intent until a build passes its check and both plants fail it.
+
 ## 2026-11-28 · change · recreate/: the order, the stamp and their check (atom-prompts for a Torb Orchard)
 
 - **What:** a `recreate/` folder for the atom-prompts an agent team uses to build a Torb Orchard, with an order table, a stamp (id, version,
