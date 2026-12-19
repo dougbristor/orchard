@@ -1,6 +1,6 @@
 ---
 id: HUD-STATUS-LINE
-version: 0.1.0
+version: 0.1.1
 status: intent
 minder: the git seat
 ---
@@ -15,7 +15,7 @@ status.
 ## Build
 
 Build one read-only command that prints a single status line for the session it runs in. Use your language's standard
-library. Choose your own sources, names and layout. Print `HUD-STATUS-LINE 0.1.0` with `--version`.
+library. Choose your own sources, names and layout. Print `HUD-STATUS-LINE 0.1.1` with `--version`.
 
 | Gauge | What it shows |
 |---|---|
@@ -27,13 +27,15 @@ library. Choose your own sources, names and layout. Print `HUD-STATUS-LINE 0.1.0
 
 Each gauge is in exactly one state: `current` (shown as a value), `stale`, `conflict` or `unknown` (each shown as a
 distinct mark, never as a value). `--legend` explains the marks. `--json` gives every gauge with its state, value,
-source and observation time. `--fixture FILE` replays recorded inputs (the time now, the session, the observations)
-through the same code that reads live sources, so the check does not need a live session.
+source and observation time. `--fixture FILE` replays recorded inputs through the same code that reads live sources,
+so the check does not need a live session. A fixture supplies the time now, the session (its workspace and start time)
+and the observations (each with its source, its session and workspace, and when it was observed). The check never reads
+the real clock.
 
 ## Evidence rules
 
 1. A reading is `current` only when its source belongs to this session (same session and workspace) and was observed
-   between the session's start and now, inside that source's freshness window. A reading that fails the time test is
+   between the session's start and now, inside that source's freshness window. You choose each window where you read the source. A reading that fails the time test is
    `stale`; one from another session or workspace supplies nothing.
 2. What was requested at launch is history, not a reading. It cannot fill a gauge.
 3. An older record cannot fill a missing value. Missing stays `unknown`.
@@ -46,7 +48,8 @@ through the same code that reads live sources, so the check does not need a live
 ## Keep private
 
 The line and its JSON show readings only. They never show session identifiers, account names, email addresses, tokens
-or full paths, and error messages follow the same rule.
+or full paths, and error messages follow the same rule. The `source` given by `--json` is a short label you choose, or
+a path relative to the project; it carries none of the above.
 
 ## Check
 

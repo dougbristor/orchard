@@ -9,6 +9,15 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-12-19 · change · edit HUD-STATUS-LINE 0.1.1 (intent)
+
+- **What:** two gaps closed. The prompt now says what a fixture supplies (the time now, the session's workspace and
+  start, and each observation's origin and time) and who sets a source's freshness window. It also says what `source`
+  may show in `--json`: a short label or a project-relative path.
+- **Asked:** Doug Bristor, 2026-12-19, from a second-opinion read by torb on 2026-12-02. Minded by the git seat.
+- **Checked by:** `python3 checks/check.py` (`recreate`: stamp complete and matching its row).
+- **Not checked:** nobody has built from it. The check reads the stamp, not whether the wording closes the gaps.
+
 ## 2026-11-28 · change · add HUD-STATUS-LINE 0.1.0 (intent)
 
 - **What:** the first atom-prompt in `recreate/`: it builds an agent's status line (harness, model and effort,
