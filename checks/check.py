@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT · (c) 2026 Doug Bristor · https://github.com/dougbristor/orchard
 """One check per shipped part of this repository. Standard library only.
 
     python3 checks/check.py              check the repository
