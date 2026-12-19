@@ -9,6 +9,14 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-12-19 · change · the privacy check allows the public address
+
+- **What:** `nothing private` accepts Doug Bristor's public email address, so that `.mailmap` can give every commit one
+  author. The older dotted form is accepted in `.mailmap` only. Every other address still fails.
+- **Asked:** Doug Bristor, 2026-12-19. Minded by the git seat.
+- **Checked by:** `python3 checks/check.py --selftest`; by hand, a look-alike address and the dotted form outside
+  `.mailmap` each fail the check.
+
 ## 2026-12-19 · change · edit HUD-STATUS-LINE 0.1.1 (intent)
 
 - **What:** two gaps closed. The prompt now says what a fixture supplies (the time now, the session's workspace and

@@ -239,6 +239,10 @@ def recreate(root):
 PRIVATE = [('a home folder path', r'/(ho' r'me|Us' r'ers)/\w'), ('a local address', r'local' r'host|127\.0\.' r'0\.1'),
            ('an email address', r'[\w.+-]+@[\w-]+\.[A-Za-z]{2,}')]
 
+# Doug's public address may appear anywhere; its dotted form only in .mailmap, which maps it to the first.
+PUBLIC = 'dougbristor' '@gmail.com'
+MAPPED = 'doug.bristor' '@gmail.com'
+
 
 def private(root):
     errs = []
@@ -246,7 +250,9 @@ def private(root):
         if not p.is_file() or '.git' in p.relative_to(root).parts or '__pycache__' in p.parts:
             continue
         text = p.read_text(encoding='utf-8', errors='replace')
-        errs += [f'{p.relative_to(root)}: contains {what}' for what, rx in PRIVATE if re.search(rx, text)]
+        allowed = {PUBLIC, MAPPED} if p.relative_to(root).as_posix() == '.mailmap' else {PUBLIC}
+        errs += [f'{p.relative_to(root)}: contains {what}' for what, rx in PRIVATE
+                 if any(m.group(0) not in allowed for m in re.finditer(rx, text))]
     return errs
 
 
