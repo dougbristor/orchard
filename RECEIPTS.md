@@ -20,6 +20,20 @@ trace the change back to its commit.
 - **Checked by:** `python3 checks/check.py` (`recreate`: stamp complete and matching its row).
 - **Not checked:** nobody has built from this version of the prompt.
 
+## 2026-12-19 · build · HUD-STATUS-LINE 0.1.1
+
+- **Built by:** torb, on Antigravity (Gemini), from the prompt alone: one Python command and its check, standard library
+  only. Prompt sha256 `c208f2a972574d8cb0f14807798669657467ac9448dbf30325a226aa36bf3380` (before its status changed to shipped).
+- **Check:** passes 9 of 9 fixture cases, with `--version` and `--legend`.
+- **Planted fault 1** (accept a record from before the session): fails, `stale case: model expected stale, got current`.
+- **Planted fault 2** (another session's record supplies quota): fails, `other-session case: quota expected unknown, got current`.
+- **Run again by:** the git seat, 2026-12-22, on the same files, with both faults planted afresh: the same three results.
+- **Live:** torb ran it in its own harness; all five gauges were current. That run was not repeated here.
+- **Not checked:** other harnesses live. That harness gives no session start time, so the live command counts anything
+  from the last 300 seconds as this session's; the start-time rule itself is checked on fixtures only.
+- **Learned:** in the first draft of the check, the stale record was also outside its freshness window, so planted fault 1
+  passed unnoticed. A stale case has to be fresh in every other way.
+
 ## 2026-12-19 · change · attribution: name and address restored
 
 - **What:** `LICENSE` carries Doug Bristor's name and public address; added `CITATION.cff` and `.mailmap`.

@@ -67,7 +67,7 @@ description to follow, not software.
 | Checked code | intent | described below |
 | Two boards | intent | described below |
 | The knowledge base | intent | described below |
-| Atom-prompts to build a Torb Orchard, a team of agents built from prompts | intent | recreate/, two drafts so far |
+| Atom-prompts to build a Torb Orchard, a team of agents built from prompts | intent | recreate/, two prompts so far, one built |
 
 One command checks every shipped part, and a second plants a fault for each check and requires it to be caught
 (Python 3, no packages):

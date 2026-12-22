@@ -1,7 +1,7 @@
 ---
 id: HUD-STATUS-LINE
 version: 0.1.1
-status: intent
+status: shipped
 minder: the git seat
 ---
 # Build an agent's HUD status line
