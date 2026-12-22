@@ -9,16 +9,17 @@ This folder is the toolkit: atom-prompts, each small enough to build one part an
 needs them. A team that works through them builds its own Torb Orchard rather than a copy of ours. Prompts go in as
 they are made, and the log shows each one being added, split, merged and retired.
 
-**Status: intent.** One draft so far, and nobody has built from it yet.
+**Status: intent.** Two drafts so far, and nobody has built from them yet.
 
 ## Order
 
 | Step | Prompt | Id | Status |
 |---|---|---|---|
 | 01 | [HUD status line](01-hud-status-line.md) | HUD-STATUS-LINE | intent |
+| 02 | [Agent state](02-agent-state.md) | AGENT-STATE | intent |
 
 The status line comes first. An agent that can see its model, context and quota drives with a speedometer, and every
-later step is easier to judge.
+later step is easier to judge. The state view comes second: an agent looks at what is waiting on it before it acts.
 
 ## What "built" means
 

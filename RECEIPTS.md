@@ -9,6 +9,17 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-12-22 · change · add AGENT-STATE 0.1.0 (intent)
+
+- **What:** the second atom-prompt in `recreate/`: it builds a read-only command that shows what is waiting on an agent
+  (unread messages, read ones with no outcome, open actions in its latest handover). A source that is missing or broken
+  shows as unavailable, never as zero, and an agent outside the team's folder is an error. Two planted faults. It comes
+  from the Torb's state package (PKG-002), with the machine-specific parts removed.
+- **Asked:** Doug Bristor, 2026-11-27 (prompts go in as they are made); this one is a step in dbsite's plan of 2026-12-19.
+  Drafted and minded by torb. The git seat changed one sentence: planted fault 1 names the case it must fail at, not a message from torb's own check.
+- **Checked by:** `python3 checks/check.py` (`recreate`: stamp complete and matching its row).
+- **Not checked:** nobody has built from this version of the prompt.
+
 ## 2026-12-19 · change · attribution: name and address restored
 
 - **What:** `LICENSE` carries Doug Bristor's name and public address; added `CITATION.cff` and `.mailmap`.
