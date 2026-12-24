@@ -15,6 +15,6 @@ With a plain chat assistant, paste the files in yourself.
 
 1. Write the [memos](memo.md) you still owe.
 2. Write the session [story](story.md) from the memos.
-3. Write the handover: current state, open decisions, environment, next step.
+3. Write the handover: current state, open actions, open decisions, environment, next step.
 4. Update the memory files and their index.
 5. Write down the exact first instruction for the next session.

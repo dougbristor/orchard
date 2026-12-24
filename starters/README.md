@@ -10,3 +10,4 @@ Plain markdown you can copy into your own project. Nothing here depends on one m
 | [story.md](story.md) | The session's narrative, written from its memos |
 | [boot-and-cooldown.md](boot-and-cooldown.md) | The steps that open and close a session |
 | [boot-atoms/](boot-atoms/README.md) | Small do-this-when rules loaded at the start of a session |
+| [two-agents.md](two-agents.md) | Your first two agents: folders, a role for each, the first messages, one note there and back |

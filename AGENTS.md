@@ -12,7 +12,7 @@ behalf.
 | [prompts/](prompts/README.md) | Nine prompts to paste into any assistant | shipped |
 | [starters/](starters/README.md) | Handover, memory, memo, story, boot and cooldown, boot atoms | shipped |
 | [patterns/](patterns/README.md) | Four working patterns, described rather than scripted | shipped |
-| [checks/check.py](checks/check.py) | One check per shipped part, each with a planted fault | shipped |
+| [checks/check.py](checks/check.py) | One check per shipped part, plus credit, each with a planted fault; checks your own copies too | shipped |
 | [recreate/](recreate/README.md) | Atom-prompts, in order, that an agent team uses to build its own Torb Orchard | intent |
 | The software that runs the Orchard | See the parts table in the README | intent |
 
@@ -36,5 +36,8 @@ Do not describe a part marked **intent** as if it were available, and do not inv
 4. Read back each file you wrote and show them it is there.
 5. Add [boot atoms](starters/boot-atoms/README.md) only once they have a rule they keep repeating.
 
-The checks in `checks/check.py` test this repository's layout. Read the script before running it, as with any code you
-did not write.
+Two or more agents: start with [Your first two agents](starters/two-agents.md).
+
+`checks/check.py` tests this repository's layout, and fails on any other folder. To check what you copied, name it:
+`--atoms DIR`, `--memory DIR`, `--handover FILE` or `--two-agents FILE`. Read the script before running it, as with any
+code you did not write.

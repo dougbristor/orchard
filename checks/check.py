@@ -2,8 +2,15 @@
 # SPDX-License-Identifier: MIT · (c) 2026 Doug Bristor · https://github.com/dougbristor/orchard
 """One check per shipped part of this repository. Standard library only.
 
-    python3 checks/check.py              check the repository
-    python3 checks/check.py --selftest   plant a fault for each check and require that check to catch it
+    python3 checks/check.py                       check the repository
+    python3 checks/check.py --selftest            plant a fault for each check and require that check to catch it
+    python3 checks/check.py --atoms DIR           check your own boot atoms (a folder of .md files)
+    python3 checks/check.py --memory DIR          check your own memory folder (INDEX.md and one file per fact)
+    python3 checks/check.py --handover FILE       check your own handover
+    python3 checks/check.py --two-agents FILE     check your own copy of the two-agents page
+
+The last four check only what you name; give several to check several. The first checks the layout of this repository
+and will fail on any other folder.
 """
 import re, shutil, sys, tempfile
 from pathlib import Path
@@ -45,8 +52,14 @@ def fields(block):
 
 
 def boot_atoms(root):
+    return atoms_dir(root / 'starters/boot-atoms/atoms')
+
+
+def atoms_dir(d):
     errs = []
-    atoms = sorted((root / 'starters/boot-atoms/atoms').glob('*.md'))
+    if not d.is_dir():
+        raise FileNotFoundError(2, 'not a folder', str(d))
+    atoms = sorted(d.glob('*.md'))
     if not atoms:
         errs.append('no atoms found')
     for a in atoms:
@@ -67,7 +80,11 @@ def boot_atoms(root):
 
 
 def memory(root):
-    errs, d = [], root / 'starters/memory'
+    return memory_dir(root / 'starters/memory')
+
+
+def memory_dir(d):
+    errs = []
     index = read(d / 'INDEX.md')
     listed = re.findall(r'(?m)^- \[[^\]]+\]\(([^)]+\.md)\)', index)
     facts = sorted(p for p in d.glob('*.md') if p.name != 'INDEX.md')
@@ -92,10 +109,24 @@ def memory(root):
     return errs
 
 
+OPEN = '- ? '
+HANDOVER_SECTIONS = ('Current state', 'Open actions', 'Open decisions', 'Environment', 'Next step')
+
+
 def handover(root):
-    text = read(root / 'starters/HANDOVER.md')
-    return [f'section missing or empty: {t}' for t in
-            ('Current state', 'Open decisions', 'Environment', 'Next step') if not section(text, t)]
+    errs = handover_file(root / 'starters/HANDOVER.md')
+    if OPEN.strip() not in section(read(root / 'starters/HANDOVER.md'), 'Open actions'):
+        errs.append(f'Open actions does not say how an open action is marked ("{OPEN.strip()}")')
+    return errs
+
+
+def handover_file(p):
+    """Every section is there and not empty; each list line under Open actions carries the open mark."""
+    text = read(p)
+    errs = [f'section missing or empty: {t}' for t in HANDOVER_SECTIONS if not section(text, t)]
+    errs += [f'open action without the "{OPEN.strip()}" mark: {l}' for l in section(text, 'Open actions').split('\n')
+             if l.startswith('- ') and not l.startswith(OPEN)]
+    return errs
 
 
 def memo_story(root):
@@ -236,6 +267,38 @@ def recreate(root):
     return errs
 
 
+TWO_AGENTS_SECTIONS = ('Folders', 'Role files', 'First messages', 'One note there and back', 'Where you look')
+
+
+def two_agents(root):
+    return two_agents_file(root / 'starters/two-agents.md')
+
+
+def two_agents_file(p):
+    """The page has its five sections, two role files and a note with from, to and ask."""
+    text = read(p)
+    errs = [f'section missing or empty: {t}' for t in TWO_AGENTS_SECTIONS if not section(text, t)]
+    roles = re.findall(r'(?m)^role: .+$', section(text, 'Role files'))
+    if len(roles) < 2:
+        errs.append(f'Role files: needs a filled-in role for each of two agents, found {len(roles)}')
+    got = fields(fence(section(text, 'One note there and back')))
+    errs += [f'One note there and back: the note lacks "{k}"' for k in ('from', 'to', 'ask') if k not in got]
+    return errs
+
+
+def credit(root):
+    """The licences and the README still name the person whose work this is."""
+    errs = []
+    if not re.search(r'(?m)^Copyright \(c\) \d{4} Doug Bristor <%s>$' % re.escape(PUBLIC), read(root / 'LICENSE')):
+        errs.append('LICENSE: no "Copyright (c) <year> Doug Bristor <public address>" line')
+    for name in ('README.md', 'checks/check.py'):
+        if 'Doug Bristor' not in read(root / name):
+            errs.append(f'{name}: does not name Doug Bristor')
+    if not re.search(r'(?m)family-names: Bristor$', read(root / 'CITATION.cff')):
+        errs.append('CITATION.cff: no author Bristor')
+    return errs
+
+
 # Written in pieces so that this file does not match itself.
 PRIVATE = [('a home folder path', r'/(ho' r'me|Us' r'ers)/\w'), ('a local address', r'local' r'host|127\.0\.' r'0\.1'),
            ('an email address', r'[\w.+-]+@[\w-]+\.[A-Za-z]{2,}')]
@@ -259,12 +322,16 @@ def private(root):
 
 CHECKS = {'boot atoms': boot_atoms, 'memory as files': memory, 'handover': handover, 'memo and story': memo_story,
           'boot and cooldown': boot_cooldown, 'prompts': prompts, 'patterns': patterns, 'parts status': status,
-          'recreate': recreate, 'links': links, 'nothing private': private}
+          'recreate': recreate, 'two agents': two_agents, 'links': links, 'nothing private': private,
+          'credit': credit}
+
+OWN = {'--atoms': ('boot atoms', atoms_dir), '--memory': ('memory as files', memory_dir),
+       '--handover': ('handover', handover_file), '--two-agents': ('two agents', two_agents_file)}
 
 
-def run(root, name):
+def run(root, name, fn=None):
     try:
-        return CHECKS[name](root)
+        return (fn or CHECKS[name])(root)
     except OSError as e:
         return [f'cannot read: {Path(str(e.filename)).name}']
 
@@ -293,8 +360,10 @@ PLANTS = {
     'patterns': swap('patterns/upload-drill.md', '\nrollback: ', '\nundo: '),
     'parts status': swap('README.md', '| shipped |', '| done |'),
     'recreate': add_bad_prompt,
+    'two agents': swap('starters/two-agents.md', '\nask: ', '\nplease: '),
     'links': swap('starters/README.md', '(HANDOVER.md)', '(HANDOVER-gone.md)'),
     'nothing private': swap('starters/memo.md', 'How: Added', 'How: In /ho' 'me/someone, added'),
+    'credit': swap('LICENSE', 'Copyright (c) 2026 Doug Bristor ', 'Copyright (c) 2026 '),
 }
 
 
@@ -316,8 +385,18 @@ def selftest(root):
 
 
 def main(argv):
+    own = []
+    while argv and argv[0] in OWN:
+        if len(argv) < 2:
+            print(f'{argv[0]} needs a path')
+            return 2
+        own.append((argv[0], Path(argv[1])))
+        argv = argv[2:]
     flags = [a for a in argv if a.startswith('-')]
     paths = [a for a in argv if not a.startswith('-')]
+    if own and (flags or paths):
+        print('give --atoms, --memory, --handover or --two-agents with their paths, and nothing else')
+        return 2
     root = Path(paths[0] if paths else Path(__file__).resolve().parent.parent)
     if '--selftest' in flags:
         return selftest(root)
@@ -325,8 +404,10 @@ def main(argv):
         print(__doc__)
         return 0 if flags[0] in ('-h', '--help') else 2
     total = 0
-    for name in CHECKS:
-        errs = run(root, name)
+    todo = [(f'{OWN[flag][0]} ({path})', path, OWN[flag][1]) for flag, path in own] or \
+           [(name, root, None) for name in CHECKS]
+    for name, where, fn in todo:
+        errs = run(where, name, fn)
         total += len(errs)
         print(f"{'ok  ' if not errs else 'FAIL'}  {name}")
         for e in errs:

@@ -37,7 +37,7 @@ Nine habits you can use with any assistant. Each has a prompt you can paste.
 2. **Check, don't assume.** Read back what you wrote: "it worked" is a guess until something looked. [Prompt](prompts/02-check-dont-assume.md)
 3. **Plant a fault to prove your check can fail.** A check that has never failed has not been shown to work. [Prompt](prompts/03-plant-a-fault-to-prove-your-check-can-fail.md)
 4. **Memory is files.** Keep one fact to a file, with a short index that is read first. [Prompt](prompts/04-memory-is-files.md)
-5. **Handovers a stranger can start from.** End a session with the state, the open decisions, the environment and the next step. [Prompt](prompts/05-handovers-a-stranger-can-start-from.md)
+5. **Handovers a stranger can start from.** End a session with the state, the open actions, the open decisions, the environment and the next step. [Prompt](prompts/05-handovers-a-stranger-can-start-from.md)
 6. **Gate the irreversible.** Do reversible work freely, and wait for a person's yes before anything that cannot be undone. [Prompt](prompts/06-gate-the-irreversible.md)
 7. **Say why it is waiting.** A blocked step is reported with its reason, never skipped or swapped for a guess. [Prompt](prompts/07-say-why-it-is-waiting.md)
 8. **Context is money.** Point to what is already there instead of repeating it. [Prompt](prompts/08-context-is-money.md)
@@ -56,6 +56,7 @@ description to follow, not software.
 | Memo and story formats | shipped | [memo.md](starters/memo.md), [story.md](starters/story.md) |
 | Boot and cooldown, as steps | shipped | [starters/boot-and-cooldown.md](starters/boot-and-cooldown.md) |
 | Boot atom format and four general atoms | shipped | [starters/boot-atoms/](starters/boot-atoms/README.md) |
+| Your first two agents, step by step | shipped | [starters/two-agents.md](starters/two-agents.md) |
 | Relay notes between agents, as a pattern | shipped | [patterns/relay-notes.md](patterns/relay-notes.md) |
 | Authorisation queue, as a pattern | shipped | [patterns/authorisation-queue.md](patterns/authorisation-queue.md) |
 | Staging ledger and upload drill, as patterns | shipped | [staging-ledger.md](patterns/staging-ledger.md), [upload-drill.md](patterns/upload-drill.md) |

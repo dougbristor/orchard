@@ -20,4 +20,4 @@ The thing to do, in 400 characters or fewer.
 - The body is only what to do. The reason stays in the file named by `why`, read when the line alone is not enough.
 - Retire an atom nothing has used for a while. Move it aside instead of deleting it.
 
-Four general atoms to start from are in [atoms/](atoms/). Check yours with `python3 checks/check.py`.
+Four general atoms to start from are in [atoms/](atoms/). Check yours with `python3 checks/check.py --atoms <your atoms folder>`.
